@@ -1,0 +1,848 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAUTIK - Aerospace & AI Innovator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Premium Cyberpunk Palette */
+            --neon-primary: #00E5FF;
+            --neon-secondary: #0077FF;
+            --neon-accent: #FF00E5;
+            --bg-dark: #030710;
+            --bg-card: linear-gradient(160deg, #0a111a 0%, #03050a 100%);
+            --bg-card-hover: linear-gradient(160deg, #0d1522 0%, #05080f 100%);
+            --text-white: #FFFFFF;
+            --text-gray: #A0B0C0;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Ambient Grid & Glow Background - Kept but made slightly more subtle */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 229, 255, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 119, 255, 0.05), transparent 25%),
+                linear-gradient(rgba(0, 229, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-position: center;
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.2;
+            animation: pulse 8s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -15%; left: -10%; width: 600px; height: 600px; background: var(--neon-secondary); }
+        .orb-2 { bottom: -15%; right: -10%; width: 700px; height: 700px; background: var(--neon-primary); }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.15; }
+            100% { transform: scale(1.1); opacity: 0.25; }
+        }
+
+        /* Top Navigation - Smooth & Premium */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background-color: transparent;
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        /* JavaScript will add this class when scrolling */
+        nav.scrolled {
+            padding: 1.2rem 5%;
+            background-color: rgba(3, 7, 16, 0.98);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            letter-spacing: 3px;
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--neon-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-primary);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-primary);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-white);
+            text-shadow: 0 0 15px var(--neon-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with ASCII */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 4rem;
+            padding-top: 80px;
+        }
+
+        .huge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 18vw, 20rem);
+            color: rgba(255, 255, 255, 0.18);
+
+-webkit-text-stroke: 1px rgba(0, 229, 255, 0.5);
+
+text-shadow:
+    0 0 15px rgba(0, 229, 255, 0.3),
+    0 0 40px rgba(0, 229, 255, 0.2);
+            line-height: 0.8;
+            letter-spacing: 2px;
+            z-index: 999;
+            white-space: nowrap;
+            user-select: none;
+            animation: fadeInDown 1.5s ease-out;
+            pointer-events: none;
+        }
+
+        /* NEW: ASCII Art Container */
+        .ascii-hero-container {
+            position: relative;
+            z-index: 0;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.2s ease-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ascii-art {
+            font-family: var(--font-code);
+            font-size: clamp(0.7rem, 1.2vw, 1.1rem);
+            line-height: 1.15;
+    color: rgba(0, 229, 255, 0.25); /* dim it */
+filter: blur(px);
+opacity: 1; /* fade it overall */
+            text-align: center;
+            white-space: pre;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.15);
+            transition: all 0.3s ease;
+            user-select: none; /* Prevents awkward highlighting */
+        }
+
+        .ascii-art:hover {
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.8);
+            transform: scale(1.02);
+        }
+
+        .hero-subtitle {
+            position: relative;
+            z-index: 5;
+            background: #03050a;
+            padding: 1rem 3.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero-subtitle h2 {
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            color: var(--text-white);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .hero-subtitle span {
+            color: var(--neon-primary);
+            font-weight: 700;
+        }
+
+        /* Layout & Grids */
+        .content-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 5% 6rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Premium Solid Cards (Replacing Glassmorphism) */
+        .premium-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+            overflow: hidden;
+        }
+
+        .premium-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 229, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 229, 255, 0.03);
+        }
+
+        /* Subtle hardware detailing accent */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: rgba(0, 229, 255, 0.3);
+            border-radius: 0 0 4px 4px;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .premium-card:hover::before {
+            width: 80px;
+            background: var(--neon-primary);
+            box-shadow: 0 0 10px var(--neon-primary);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--text-white);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        .card-text {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .highlight {
+            color: var(--text-white);
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: rgba(0, 229, 255, 0.2);
+            z-index: -1;
+            transform: skewX(-15deg);
+        }
+
+        /* Lists & Achievements */
+        .vision-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .vision-list li {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .vision-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--neon-primary);
+            font-weight: bold;
+        }
+
+        .achievement-list {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border-left: 3px solid var(--neon-primary);
+            transition: background 0.3s ease, transform 0.3s ease;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            border-right: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .achievement-item:hover {
+            background: rgba(0, 229, 255, 0.03);
+            transform: translateX(5px);
+        }
+
+        .emoji-icon {
+            font-size: 2rem;
+            line-height: 1;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .achieve-title {
+            color: var(--text-white);
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 0.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .achieve-desc {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* Tags & Badges */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .cyber-tag {
+            background: transparent;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--neon-primary);
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-tag:hover {
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        .skill-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #05080f;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--text-white);
+            font-size: 1.05rem;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            border-color: rgba(0, 229, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Missions & Projects */
+        .section-header {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            color: var(--text-white);
+            margin: 4rem 0 2rem;
+            text-align: center;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .section-header span {
+            font-family: var(--font-body);
+            font-size: 1.2rem;
+            color: var(--neon-primary);
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: -10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(3, 7, 16, 0.8));
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .footer-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--bg-dark);
+            background: var(--neon-primary);
+            text-decoration: none;
+            margin: 2.5rem 0;
+            padding: 1rem 4rem;
+            border-radius: 2px; /* Sharper edge for premium feel */
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+            letter-spacing: 2px;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+            background: #fff;
+        }
+
+        .footer-text {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.95rem;
+            margin-top: 3rem;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px) translateX(-50%); }
+            to { opacity: 1; transform: translateY(0) translateX(-50%); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .huge-text { font-size: 16vw; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .huge-text { font-size: 22vw; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .hero-subtitle { padding: 1rem 2rem; width: 90%; }
+            .hero-subtitle h2 { font-size: 1rem; }
+            .premium-card { padding: 2rem 1.5rem; }
+            .section-header { font-size: 2.8rem; }
+            nav { padding: 1rem 5%; }
+            nav.scrolled { padding: 1rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Background Elements -->
+    <div class="cyber-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation with Scroll Effect -->
+    <nav id="navbar">
+        <div class="logo" onclick="window.scrollTo(0,0)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 22h20L12 2z"/>
+                <polygon points="12,10 8,18 16,18" fill="rgba(0, 229, 255, 0.2)"/>
+            </svg>
+            TAUTIK
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#academics">Academics</a>
+            <a href="#missions">Missions</a>
+            <a href="#projects">Projects</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="huge-text">PORTFOLIO</div>
+        
+        <!-- NEW: ASCII Art Section -->
+        <div class="ascii-hero-container">
+            <!-- You can paste your own ASCII art right between these <pre> tags! -->
+<pre class="ascii-art">                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                                                              
+                            ##+***+****##                     
+                       ==****#####******####***=              
+                     *#####*+******#*****#%######*            
+                    *##**+***#####*****#***####%%#*#          
+                    ###*####%%%%%%%%%%####**#*####***#        
+                   ***##%%%%%%%%%%%%%%%%%%%#####%%#****       
+                  +:::=*#%%%%%%%%%%@%%%%%%%%%%#%#%%##***      
+                 =:::--=+##***#%%%%@@@@%%%%%%%%%%#%%%##**     
+                +..::--=+++++++*#@@@@@@@@@@@@@%%%%%%##*#*#    
+               =:.:-----======++*#%@@@@@@@@@@@@%%%@%%%##**    
+               +===+*****+=-==++**%@@@@@@@@@@@%%%%%%%%%###    
+               %%**#%%%@@%%%#++++**#@@@@@@@@%%%%%%%%%%%%##    
+               %%+##%%@@@@%%##*++++**%@@@@@%%%%%%%%%%%%%%     
+               +:=+#%%@@@%%@%#**++++*#@@@@@%%%%@%%%%%%%%      
+             *.::--=+*####****++++++*#%%%%%%%@@@@@%@%%%%      
+            -..::-===--=========+++++#%%%%#****+#@@@@%%       
+           +++=:::=*+=------===++++******###%#*#*@@@@%        
+           *##%#*+****+++====+++******+++*#%%*+##@@%          
+           +=+%%%%***###****+*++********##%%#**#@@@           
+            =*##**++*#####*****+******#***=+++#@@             
+            ##%%%#########*****+*****##====+#@@@              
+            +=*###%%%%%###**********##%%##*%@@                
+            +*########%########****########@                  
+            =*#%%#######################*#%                   
+            ==+++**###################***#                    
+             #%#################%####*****                    
+               %########%%%#%%%#%##***+**+*                   
+                      %%%%%###%#%##**++++=-+                  
+                      %%%%####%#%##**+========+*              
+                       ##%######%##**+======:.....:=          
+                       #######%#%##**++===:.....    ..:=      
+                        ####%%#####**++=:.......         .-   
+                                                              
+                                                              
+                                                              
+</pre>
+        </div>
+
+        <div class="hero-subtitle">
+            <h2>Student Innovator | <span>Aerospace Engineer</span> | Tech Enthusiast</h2>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="content-container">
+
+        <!-- Top Row: About & Academics -->
+        <div class="bento-grid" id="about">
+            
+            <!-- Professional Summary -->
+            <div class="premium-card animate-on-scroll">
+                <h2 class="card-title">SUMMARY & VISION</h2>
+                <p class="card-text">
+                    A highly ambitious student with a strong inclination toward science, engineering, and innovation. Actively engaged in building projects that combine <span class="highlight">artificial intelligence, robotics, and aerospace</span> concepts.
+                </p>
+                <p class="card-text">
+                    Demonstrates proven leadership in competitive environments and a consistent drive to turn ideas into working systems. Focused on long-term contributions to space technology and human advancement.
+                </p>
+                
+                <h3 style="color: var(--text-white); margin: 2.5rem 0 1rem; font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 1px;">Long-Term Trajectory</h3>
+                <ul class="vision-list">
+                    <li>Become an Aerospace Engineer and contribute to next-generation space systems.</li>
+                    <li>Explore technologies enabling human interstellar space travel.</li>
+                    <li>Build impactful innovations combining AI, engineering, and scientific research.</li>
+                </ul>
+            </div>
+
+            <!-- Academic Profile & Achievements -->
+            <div class="premium-card animate-on-scroll" id="academics">
+                <h2 class="card-title">ACADEMICS & ACHIEVEMENTS</h2>
+                <p class="card-text">
+                    Strong academic performer with a competitive mindset. Actively working toward a <span class="highlight">90%+ performance goal</span>, focusing on improving linguistic skills while maintaining strong technical dominance.
+                </p>
+
+                <div class="achievement-list">
+                    <div class="achievement-item">
+                        <div class="emoji-icon">🏆</div>
+                        <div>
+                            <div class="achieve-title">Top 20 in Entire Class</div>
+                            <div class="achieve-desc">Reflecting strong academic consistency and competitive performance.</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="emoji-icon">🥇</div>
+                        <div>
+                            <div class="achieve-title">Science Exhibition Winner</div>
+                            <div class="achieve-desc">Achieved 1st position by leading a team and presenting an innovative project.</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="emoji-icon">🥈</div>
+                        <div>
+                            <div class="achieve-title">Northeast Quiz Competition</div>
+                            <div class="achieve-desc">Led team to 2nd position across the entire Northeast region.</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="emoji-icon">🔬</div>
+                        <div>
+                            <div class="achieve-title">Active Science Exhibitor</div>
+                            <div class="achieve-desc">Participated in multiple exhibitions, building research-oriented prototypes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Section: Core Missions -->
+        <div id="missions">
+            <h2 class="section-header animate-on-scroll"><span>EARLY VISION PROJECTS</span>CORE MISSIONS</h2>
+            
+            <div class="bento-grid">
+                <div class="premium-card animate-on-scroll" style="border-top: 2px solid var(--neon-secondary);">
+                    <h3 class="card-title" style="font-size: 2.2rem;">01 // AI-Powered Learning</h3>
+                    <p class="card-text">Developing a system to make studying significantly easier using structured audio-based learning, inspired by advanced neuroscience concepts such as Targeted Memory Reactivation (TMR).</p>
+                    <p class="card-text">Future integration plans include sleep-based learning triggers using wearable technology.</p>
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 1.1rem; color: var(--text-gray);">
+                        <strong style="color: var(--neon-primary);">DIRECTIVE:</strong> Redefine how students learn and retain complex information.
+                    </div>
+                </div>
+
+                <div class="premium-card animate-on-scroll" style="border-top: 2px solid var(--neon-primary);">
+                    <h3 class="card-title" style="font-size: 2.2rem;">02 // Interstellar Travel</h3>
+                    <p class="card-text">Actively researching concepts in space science and propulsion systems. Exploring early-stage ideas including conceptual ionic propulsion systems and deep space technologies.</p>
+                    <p class="card-text">Building experimental water-propelled bottle rockets as foundational physical learning models.</p>
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 1.1rem; color: var(--text-gray);">
+                        <strong style="color: var(--neon-primary);">DIRECTIVE:</strong> Contribute toward the long-term goal of human interstellar exploration.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Projects & Skills -->
+        <div class="bento-grid" id="projects" style="margin-top: 2rem;">
+            
+            <!-- Practical Work -->
+            <div class="premium-card animate-on-scroll">
+                <h2 class="card-title">PRACTICAL PROJECTS</h2>
+                
+                <div style="margin-bottom: 2.5rem;">
+                    <h3 style="color: var(--text-white); font-size: 1.3rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--neon-primary); font-size: 1.5rem;">▰</span> Gesture-Controlled Robotic Arm
+                    </h3>
+                    <p class="card-text" style="font-size: 1.05rem; margin-bottom: 0.8rem;">Developed a robotic arm operated through hand gestures. Demonstrates practical understanding of electronics, sensors, and control systems.</p>
+                    <div class="tag-container">
+                        <span class="cyber-tag">Arduino</span> <span class="cyber-tag">Sensors</span> <span class="cyber-tag">Robotics</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2.5rem;">
+                    <h3 style="color: var(--text-white); font-size: 1.3rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--neon-primary); font-size: 1.5rem;">▰</span> Consista – Habit Tracker
+                    </h3>
+                    <p class="card-text" style="font-size: 1.05rem; margin-bottom: 0.8rem;">Designed a habit tracking system focused on discipline and productivity. Emphasis on simplicity, usability, and real-life application.</p>
+                    <div class="tag-container">
+                        <span class="cyber-tag">App Design</span> <span class="cyber-tag">UX/UI</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="color: var(--text-white); font-size: 1.3rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: var(--neon-primary); font-size: 1.5rem;">▰</span> AI-Assisted Game Development
+                    </h3>
+                    <p class="card-text" style="font-size: 1.05rem; margin-bottom: 0.8rem;">Built a shooting game with AI assistance. Gained experience in logic building, game structure, and software development workflow.</p>
+                    <div class="tag-container">
+                        <span class="cyber-tag">Python</span> <span class="cyber-tag">Game Logic</span> <span class="cyber-tag">AI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills & Strengths -->
+            <div class="premium-card animate-on-scroll">
+                <h2 class="card-title">SKILLS & PROFILE</h2>
+                
+                <h3 style="color: var(--text-white); font-size: 1.3rem; margin-bottom: 1rem;">Technical Stack</h3>
+                <div class="tag-container" style="margin-bottom: 2.5rem;">
+                    <div class="skill-badge"><span style="color:var(--neon-primary)">{'</>'}</span> Python & HTML</div>
+                    <div class="skill-badge"><span style="color:var(--neon-primary)">⚡</span> Arduino & Circuits</div>
+                    <div class="skill-badge"><span style="color:var(--neon-primary)">🧠</span> AI System Design</div>
+                </div>
+
+                <h3 style="color: var(--text-white); font-size: 1.3rem; margin-bottom: 1rem;">Core Strengths</h3>
+                <ul class="vision-list" style="margin-bottom: 2.5rem;">
+                    <li><strong style="color: var(--text-white)">Leadership:</strong> Consistently leads teams to high-level achievements.</li>
+                    <li><strong style="color: var(--text-white)">Problem-Solving:</strong> Highly logical and execution-focused approach.</li>
+                    <li><strong style="color: var(--text-white)">Discipline:</strong> Successfully balances rigorous academics, projects, & competitions.</li>
+                    <li><strong style="color: var(--text-white)">Communication:</strong> Clear, confident, and articulate expression of ideas.</li>
+                </ul>
+
+                <h3 style="color: var(--text-white); font-size: 1.3rem; margin-bottom: 1rem;">Creative Pursuits</h3>
+                <div class="tag-container">
+                    <span class="cyber-tag">Guitar & Tabla</span>
+                    <span class="cyber-tag">Art & Craft Design</span>
+                    <span class="cyber-tag">Botany & Nature</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer & Contact -->
+    <footer id="contact">
+        <h2 class="footer-title">INITIATE COMMUNICATION</h2>
+        <p style="color: var(--text-gray); max-width: 650px; margin: 1.5rem auto; font-size: 1.15rem; line-height: 1.8;">
+            At the age of 15, already building projects, leading teams, and exploring advanced scientific concepts, I am committed to a long-term path in engineering and innovation.
+        </p>
+        
+        <p class="footer-text">
+            A disciplined and forward-looking student with the mindset of a builder.<br>
+            © 2024-2026 Tautik. All systems operational. email: tautik31@gmail.com
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Scroll Animation for Cards
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Premium Header Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
